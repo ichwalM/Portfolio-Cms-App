@@ -1,18 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+    :root {
+        --brutal-bg: #ffffff;
+        --brutal-fg: #0f172a;
+        --brutal-accent: #2563eb;
+        --brutal-cyan: #3b82f6;
+        --brutal-magenta: #1e3a8a;
+        --brutal-green: #10b981;
+        
+        --brutal-border: 4px solid var(--brutal-fg);
+        --brutal-border-thin: 2px solid var(--brutal-fg);
+        --brutal-shadow: 6px 6px 0px var(--brutal-fg);
+        --brutal-shadow-hover: 2px 2px 0px var(--brutal-fg);
+        --brutal-shadow-sm: 4px 4px 0px var(--brutal-fg);
+        --brutal-shadow-sm-hover: 2px 2px 0px var(--brutal-fg);
+        
+        --font-mono: 'Outfit', sans-serif;
+    }
+
+    body {
+        background-color: var(--brutal-bg);
+        color: var(--brutal-fg);
+        font-family: var(--font-mono);
+        background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+    }
+    
+    /* Override dark mode background on body if it exists */
+    body.dark {
+        background-color: var(--brutal-bg);
+        color: var(--brutal-fg);
+    }
+}
+
 @layer components {
+    .brutal-border {
+        border: var(--brutal-border);
+    }
+    .brutal-border-thin {
+        border: var(--brutal-border-thin);
+    }
+    .brutal-shadow {
+        box-shadow: var(--brutal-shadow);
+    }
+    
+    /* Override existing components to Brutalist */
     .dash-panel {
-        @apply rounded-2xl border border-white/10 bg-slate-900/40 backdrop-blur-md;
+        @apply bg-white;
+        border: var(--brutal-border);
+        box-shadow: var(--brutal-shadow);
+        border-radius: 0;
+        transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    .dash-panel:hover {
+        transform: translate(2px, 2px);
+        box-shadow: var(--brutal-shadow-sm);
     }
 
     .dash-panel-solid {
-        @apply rounded-2xl border border-white/10 bg-slate-900;
+        @apply bg-white;
+        border: var(--brutal-border);
+        box-shadow: var(--brutal-shadow);
+        border-radius: 0;
     }
 
     .dash-panel-header {
-        @apply flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5;
+        @apply flex items-start justify-between gap-4 px-6 py-5;
+        border-bottom: var(--brutal-border-thin);
+        background-color: var(--brutal-accent);
     }
 
     .dash-panel-body {
@@ -20,38 +81,59 @@
     }
 
     .dash-btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500/30;
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 font-bold uppercase tracking-widest focus:outline-none transition-all;
+        font-family: var(--font-mono);
+        border: var(--brutal-border-thin);
+        box-shadow: var(--brutal-shadow-sm);
+        border-radius: 0;
+    }
+
+    .dash-btn:hover {
+        transform: translate(2px, 2px);
+        box-shadow: var(--brutal-shadow-sm-hover);
+    }
+
+    .dash-btn:active {
+        transform: translate(4px, 4px);
+        box-shadow: 0px 0px 0px var(--brutal-fg);
     }
 
     .dash-btn-primary {
-        @apply bg-indigo-500 text-white hover:bg-indigo-600 shadow-lg shadow-indigo-500/20;
+        background-color: var(--brutal-fg);
+        color: #ffffff;
     }
 
     .dash-btn-soft {
-        @apply border border-indigo-500/20 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/15 hover:text-indigo-200;
+        background-color: var(--brutal-cyan);
+        color: var(--brutal-fg);
     }
 
     .dash-btn-ghost {
-        @apply border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10;
+        background-color: white;
+        color: var(--brutal-fg);
     }
 
     .dash-pill {
-        @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium;
+        @apply inline-flex items-center px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest;
+        border: var(--brutal-border-thin);
+        border-radius: 0;
+        box-shadow: 2px 2px 0px var(--brutal-fg);
+        color: var(--brutal-fg);
     }
 
     .dash-pill-muted {
-        @apply border-white/10 bg-white/5 text-slate-300;
+        background-color: #ffffff;
     }
 
     .dash-pill-green {
-        @apply border-emerald-500/20 bg-emerald-500/10 text-emerald-300;
+        background-color: var(--brutal-green);
     }
 
     .dash-pill-amber {
-        @apply border-amber-500/20 bg-amber-500/10 text-amber-300;
+        background-color: var(--brutal-accent);
     }
 
     .dash-pill-red {
-        @apply border-rose-500/20 bg-rose-500/10 text-rose-300;
+        background-color: var(--brutal-magenta);
     }
 }
