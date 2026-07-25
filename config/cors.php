@@ -24,6 +24,7 @@ return [
         'http://localhost:8000',
         'http://localhost:3000',
         'https://walldev.my.id',
+        'https://www.walldev.my.id',
         'https://app.walldev.my.id',
         'app.walldev.my.id',
     ],
