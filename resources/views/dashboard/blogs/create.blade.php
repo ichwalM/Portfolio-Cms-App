@@ -50,27 +50,12 @@
             <!-- Right Column: Meta & Media -->
             <div class="space-y-6">
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">
-                    <h3 class="text-lg font-semibold text-[#0f172a] mb-4">Featured Image</h3>
-                    <div class="w-full border-2 border-dashed border-[#0f172a] rounded-none p-8 text-center transition-colors hover:border-indigo-500/50 cursor-pointer relative bg-gray-50">
-                        <input type="file" name="thumbnail" id="thumbnail" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
-                        <svg class="mx-auto h-12 w-12 text-gray-600 font-bold" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
-                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <p class="mt-1 text-sm text-[#0f172a] font-bold">Upload cover image</p>
-                        <p class="mt-1 text-xs text-gray-600 font-bold">PNG, JPG up to 10MB</p>
-                    </div>
+                    <x-image-upload name="thumbnail" label="Featured image" required />
                 </div>
 
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">
                     <h3 class="text-lg font-semibold text-[#0f172a] mb-4">Additional Photos <span class="text-xs text-gray-600 font-bold font-normal">(Optional)</span></h3>
-                    <div class="w-full border-2 border-dashed border-[#0f172a] rounded-none p-8 text-center transition-colors hover:border-indigo-500/50 cursor-pointer relative bg-gray-50">
-                        <input type="file" name="additional_photos[]" id="additional_photos" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
-                        <svg class="mx-auto h-12 w-12 text-gray-600 font-bold" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
-                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <p class="mt-1 text-sm text-[#0f172a] font-bold">Upload documentation/gallery images</p>
-                        <p class="mt-1 text-xs text-gray-600 font-bold">Select multiple images (PNG, JPG up to 10MB each)</p>
-                    </div>
+                    <x-image-upload name="additional_photos[]" label="Add gallery images" multiple />
                 </div>
 
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">
@@ -96,42 +81,5 @@
         slug.value = title.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     });
 
-    // Additional photos preview
-    const additionalPhotosInput = document.getElementById('additional_photos');
-    if (additionalPhotosInput) {
-        additionalPhotosInput.addEventListener('change', function(e) {
-            const files = e.target.files;
-            const container = e.target.closest('.bg-white\\/50');
-            
-            // Remove existing preview if any
-            let preview = container.querySelector('.photos-preview');
-            if (preview) preview.remove();
-            
-            if (files.length > 0) {
-                preview = document.createElement('div');
-                preview.className = 'photos-preview mt-4 grid grid-cols-3 gap-2';
-                
-                Array.from(files).slice(0, 6).forEach(file => {
-                    if (file.type.startsWith('image/')) {
-                        const reader = new FileReader();
-                        reader.onload = function(e) {
-                            const img = document.createElement('img');
-                            img.src = e.target.result;
-                            img.className = 'w-full h-20 object-cover rounded border border-[#0f172a]';
-                            preview.appendChild(img);
-                        };
-                        reader.readAsDataURL(file);
-                    }
-                });
-                
-                const fileCount = document.createElement('p');
-                fileCount.className = 'col-span-3 text-xs text-green-400 mt-2';
-                fileCount.textContent = `${files.length} file(s) selected`;
-                preview.appendChild(fileCount);
-                
-                container.appendChild(preview);
-            }
-        });
-    }
 </script>
 @endsection

@@ -45,23 +45,9 @@
                 </select>
             </div>
 
-            <!-- Proficiency -->
-            <div>
-                <label for="proficiency" class="block text-sm font-medium text-[#0f172a] font-bold mb-2">Proficiency (0-100%)</label>
-                <input type="range" name="proficiency" id="proficiency" value="{{ old('proficiency', 50) }}" min="0" max="100" class="w-full h-2 bg-slate-800 rounded-none appearance-none cursor-pointer accent-indigo-500">
-                <div class="flex justify-between text-xs text-gray-600 font-bold mt-2">
-                    <span>Beginner</span>
-                    <span id="proficiency-value" class="text-[#0f172a] font-medium">{{ old('proficiency', 50) }}%</span>
-                    <span>Expert</span>
-                </div>
-            </div>
+            <x-skill-level-select :selected="old('level', 'intermediate')" />
 
-            <!-- Icon -->
-            <div>
-                <label class="block text-sm font-medium text-[#0f172a] font-bold mb-2">Icon (Optional, Upload Image)</label>
-                <input type="file" name="icon" class="block w-full text-sm text-[#0f172a] font-bold file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-500/10 file:text-indigo-400 hover:file:bg-indigo-500/20 transition-all cursor-pointer">
-                <p class="mt-2 text-xs text-gray-600 font-bold">SVG or PNG transparent recommended.</p>
-            </div>
+            <x-image-upload name="icon" label="Skill icon (optional)" :max-mb="2" />
 
             <!-- Submit -->
             <div class="pt-4 flex justify-end">
@@ -73,11 +59,4 @@
     </div>
 </div>
 
-<script>
-    const slider = document.getElementById('proficiency');
-    const display = document.getElementById('proficiency-value');
-    slider.addEventListener('input', function() {
-        display.textContent = this.value + '%';
-    });
-</script>
 @endsection

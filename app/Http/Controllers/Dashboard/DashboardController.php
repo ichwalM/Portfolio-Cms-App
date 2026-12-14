@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
-use App\Models\Blog;
+use App\Models\Post;
 use App\Models\ContactMessage;
 use App\Models\Experience;
 use App\Models\Project;
@@ -18,7 +18,7 @@ class DashboardController extends Controller
     {
         $stats = [
             'projects' => Project::count(),
-            'blogs' => Blog::count(),
+            'posts' => Post::count(),
             'skills' => Skill::count(),
             'experiences' => Experience::count(),
             'visits' => Visit::distinct('ip_address')->count('ip_address'),
@@ -30,7 +30,7 @@ class DashboardController extends Controller
             ->take(5)
             ->get(['id', 'title', 'slug', 'published_at', 'created_at']);
 
-        $latestBlogs = Blog::query()
+        $latestPosts = Post::query()
             ->latest()
             ->take(5)
             ->get(['id', 'title', 'slug', 'published_at', 'created_at']);
@@ -63,7 +63,7 @@ class DashboardController extends Controller
         // Optional: auto-generate on visit, but let's stick to manual generation button for now
         // or just pass the current key
         
-        return view('dashboard.index', compact('stats', 'latestProjects', 'latestBlogs', 'latestMessages', 'visitSeries'));
+        return view('dashboard.index', compact('stats', 'latestProjects', 'latestPosts', 'latestMessages', 'visitSeries'));
     }
 
     public function generateApiKey(Request $request)

@@ -57,13 +57,9 @@
                             
                             <h4 class="text-base font-medium text-[#0f172a] mb-2">{{ $skill->name }}</h4>
                             
-                            <div class="relative w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                                <div class="absolute top-0 left-0 h-full bg-indigo-500 rounded-full" style="width: {{ $skill->proficiency }}%"></div>
-                            </div>
-                            <div class="flex justify-between mt-2 text-xs text-gray-600 font-bold">
-                                <span>Proficiency</span>
-                                <span>{{ $skill->proficiency }}%</span>
-                            </div>
+                            <span class="inline-block border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-900">
+                                {{ $skill->level?->name }}
+                            </span>
                         </div>
                     @endforeach
                 </div>

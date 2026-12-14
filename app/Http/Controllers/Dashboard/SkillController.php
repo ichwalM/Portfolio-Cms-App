@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Dashboard;
 
+use App\Enums\SkillLevel;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class SkillController extends Controller
 {
@@ -26,7 +28,7 @@ class SkillController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:255',
-            'proficiency' => 'required|integer|min:0|max:100',
+            'level' => ['required', Rule::enum(SkillLevel::class)],
             'icon' => 'nullable|image|max:2048',
         ]);
 
@@ -45,6 +47,7 @@ class SkillController extends Controller
             $validated['icon'] = $filename;
         }
 
+        $validated['proficiency'] = SkillLevel::from($validated['level'])->legacyProficiency();
         \App\Models\Skill::create($validated);
 
         return redirect()->route('dashboard.skills.index')->with('success', 'Skill added successfully!');
@@ -63,7 +66,7 @@ class SkillController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|max:255',
-            'proficiency' => 'required|integer|min:0|max:100',
+            'level' => ['required', Rule::enum(SkillLevel::class)],
             'icon' => 'nullable|image|max:2048',
         ]);
 
@@ -80,6 +83,11 @@ class SkillController extends Controller
                 ->save(storage_path('app/public/' . $filename));
 
             $validated['icon'] = $filename;
+        }
+
+        $level = SkillLevel::from($validated['level']);
+        if ($skill->level !== $level) {
+            $validated['proficiency'] = $level->legacyProficiency();
         }
 
         $skill->update($validated);

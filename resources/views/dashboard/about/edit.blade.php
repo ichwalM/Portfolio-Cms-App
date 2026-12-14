@@ -17,32 +17,7 @@
             @method('PUT')
 
             <!-- Photo -->
-            <div>
-                <label class="block text-sm font-medium text-[#0f172a] font-bold mb-2">About Photo</label>
-                <div class="flex items-center space-x-6">
-                    <div class="shrink-0">
-                        @if($about->photo)
-                            <img class="h-32 w-32 object-cover rounded-none border border-[#0f172a]" src="{{ asset('storage/' . $about->photo) }}" alt="About photo">
-                        @else
-                            <div class="h-32 w-32 rounded-none bg-white border-2 border-[#0f172a] flex items-center justify-center text-gray-600 font-bold">
-                                No Photo
-                            </div>
-                        @endif
-                    </div>
-                    <label class="block">
-                        <span class="sr-only">Choose profile photo</span>
-                        <input type="file" name="photo" class="block w-full text-sm text-[#0f172a] font-bold
-                            file:mr-4 file:py-2 file:px-4
-                            file:rounded-full file:border-0
-                            file:text-sm file:font-semibold
-                            file:bg-indigo-500/10 file:text-indigo-400
-                            hover:file:bg-indigo-500/20
-                            transition-all cursor-pointer
-                        "/>
-                        <p class="mt-1 text-xs text-gray-600 font-bold">WebP, PNG, JPG up to 10MB</p>
-                    </label>
-                </div>
-            </div>
+            <x-image-upload name="photo" label="About photo" :current="$about->photo" />
 
             <!-- University -->
             <div>

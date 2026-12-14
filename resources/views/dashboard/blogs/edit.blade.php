@@ -51,30 +51,17 @@
             <!-- Right Column: Meta & Media -->
             <div class="space-y-6">
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">
-                    <h3 class="text-lg font-semibold text-[#0f172a] mb-4">Featured Image</h3>
-                    @if($post->thumbnail)
-                        <div class="mb-4">
-                            <img src="{{ asset('storage/' . $post->thumbnail) }}" alt="Thumbnail" class="w-full rounded-none border border-[#0f172a]">
-                        </div>
-                    @endif
-                    <div class="w-full border-2 border-dashed border-[#0f172a] rounded-none p-8 text-center transition-colors hover:border-indigo-500/50 cursor-pointer relative bg-gray-50">
-                        <input type="file" name="thumbnail" id="thumbnail" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
-                        <svg class="mx-auto h-12 w-12 text-gray-600 font-bold" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
-                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <p class="mt-1 text-sm text-[#0f172a] font-bold">Change cover image</p>
-                        <p class="mt-1 text-xs text-gray-600 font-bold">PNG, JPG up to 10MB</p>
-                    </div>
+                    <x-image-upload name="thumbnail" label="Featured image" :current="$post->thumbnail" />
                 </div>
 
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">
                     <h3 class="text-lg font-semibold text-[#0f172a] mb-4">Additional Photos <span class="text-xs text-gray-600 font-bold font-normal">(Optional)</span></h3>
                     @if($post->additional_photos && count($post->additional_photos) > 0)
                         <div class="grid grid-cols-2 gap-2 mb-4" id="existing-photos-grid">
-                            @foreach($post->additional_photos as $index => $photo)
-                                <div class="relative group" data-photo-index="{{ $index }}">
+                            @foreach($post->additional_photos as $photo)
+                                <div class="relative group" data-saved-photo>
                                     <img src="{{ asset('storage/' . $photo) }}" alt="Additional photo" class="w-full rounded-none border border-[#0f172a]">
-                                    <button type="button" onclick="deletePhoto({{ $post->id }}, {{ $index }})" class="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-[#0f172a] p-2 rounded-none opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button type="button" onclick="deletePhoto(this)" aria-label="Delete saved photo" class="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-[#0f172a] p-2 rounded-none sm:opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity">
                                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                         </svg>
@@ -84,14 +71,7 @@
                         </div>
                         <p class="text-xs text-gray-600 font-bold mb-4"><span id="photo-count">{{ count($post->additional_photos) }}</span> photo(s) uploaded. Add more below:</p>
                     @endif
-                    <div class="w-full border-2 border-dashed border-[#0f172a] rounded-none p-8 text-center transition-colors hover:border-indigo-500/50 cursor-pointer relative bg-gray-50">
-                        <input type="file" name="additional_photos[]" id="additional_photos" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
-                        <svg class="mx-auto h-12 w-12 text-gray-600 font-bold" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
-                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <p class="mt-1 text-sm text-[#0f172a] font-bold">Add documentation/gallery images</p>
-                        <p class="mt-1 text-xs text-gray-600 font-bold">Select multiple images (PNG, JPG up to 10MB each)</p>
-                    </div>
+                    <x-image-upload name="additional_photos[]" label="Add gallery images" multiple />
                 </div>
 
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">
@@ -119,96 +99,38 @@
         }
     });
 
-    // Delete photo function
-    function deletePhoto(postId, photoIndex) {
-        if (!confirm('Are you sure you want to delete this photo?')) {
-            return;
+    async function deletePhoto(button) {
+        if (!confirm('Are you sure you want to delete this photo?')) return;
+
+        const grid = document.getElementById('existing-photos-grid');
+        const photo = button.closest('[data-saved-photo]');
+        const index = Array.from(grid.children).indexOf(photo);
+        const buttons = grid.querySelectorAll('button');
+        const url = @json(route('dashboard.blogs.photo.delete', ['blog' => $post->id, 'index' => '__index__']));
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+        buttons.forEach((control) => { control.disabled = true; });
+
+        try {
+            const response = await fetch(url.replace('__index__', index), {
+                method: 'DELETE',
+                headers: { 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' }
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success) throw new Error(data.message);
+
+            photo.remove();
+            const count = document.getElementById('photo-count');
+            count.textContent = grid.children.length;
+            if (grid.children.length === 0) {
+                grid.remove();
+                count.parentElement.remove();
+            }
+            document.getElementById('additional_photos').focus();
+        } catch (error) {
+            alert(error.message || 'The photo could not be deleted.');
+        } finally {
+            buttons.forEach((control) => { control.disabled = false; });
         }
-
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || 
-                         document.querySelector('input[name="_token"]')?.value;
-
-        fetch(`/dashboard/blogs/${postId}/photo/${photoIndex}`, {
-            method: 'DELETE',
-            headers: {
-                'X-CSRF-TOKEN': csrfToken,
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                // Remove the photo element from DOM
-                const photoElement = document.querySelector(`[data-photo-index="${photoIndex}"]`);
-                if (photoElement) {
-                    photoElement.remove();
-                }
-
-                // Update photo count
-                const photoCount = document.getElementById('photo-count');
-                if (photoCount) {
-                    const currentCount = parseInt(photoCount.textContent);
-                    const newCount = currentCount - 1;
-                    photoCount.textContent = newCount;
-                    
-                    // Hide the grid if no photos left
-                    if (newCount === 0) {
-                        const grid = document.getElementById('existing-photos-grid');
-                        if (grid && grid.parentElement) {
-                            grid.parentElement.style.display = 'none';
-                        }
-                    }
-                }
-
-                // Show success message (optional - could add a toast notification)
-                alert('Photo deleted successfully!');
-            } else {
-                alert('Failed to delete photo: ' + data.message);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('An error occurred while deleting the photo');
-        });
-    }
-
-    // Additional photos preview
-    const additionalPhotosInput = document.getElementById('additional_photos');
-    if (additionalPhotosInput) {
-        additionalPhotosInput.addEventListener('change', function(e) {
-            const files = e.target.files;
-            const container = e.target.closest('.bg-white\\/50');
-            
-            // Remove existing preview if any
-            let preview = container.querySelector('.photos-preview');
-            if (preview) preview.remove();
-            
-            if (files.length > 0) {
-                preview = document.createElement('div');
-                preview.className = 'photos-preview mt-4 grid grid-cols-3 gap-2';
-                
-                Array.from(files).slice(0, 6).forEach(file => {
-                    if (file.type.startsWith('image/')) {
-                        const reader = new FileReader();
-                        reader.onload = function(e) {
-                            const img = document.createElement('img');
-                            img.src = e.target.result;
-                            img.className = 'w-full h-20 object-cover rounded border border-[#0f172a]';
-                            preview.appendChild(img);
-                        };
-                        reader.readAsDataURL(file);
-                    }
-                });
-                
-                const fileCount = document.createElement('p');
-                fileCount.className = 'col-span-3 text-xs text-green-400 mt-2';
-                fileCount.textContent = `${files.length} file(s) selected`;
-                preview.appendChild(fileCount);
-                
-                container.appendChild(preview);
-            }
-        });
     }
 </script>
 @endsection

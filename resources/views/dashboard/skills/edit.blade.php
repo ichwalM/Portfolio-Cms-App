@@ -43,28 +43,9 @@
                 </select>
             </div>
 
-            <!-- Proficiency -->
-            <div>
-                <label for="proficiency" class="block text-sm font-medium text-[#0f172a] font-bold mb-2">Proficiency (0-100%)</label>
-                <input type="range" name="proficiency" id="proficiency" value="{{ old('proficiency', $skill->proficiency) }}" min="0" max="100" class="w-full h-2 bg-slate-800 rounded-none appearance-none cursor-pointer accent-indigo-500">
-                <div class="flex justify-between text-xs text-gray-600 font-bold mt-2">
-                    <span>Beginner</span>
-                    <span id="proficiency-value" class="text-[#0f172a] font-medium">{{ old('proficiency', $skill->proficiency) }}%</span>
-                    <span>Expert</span>
-                </div>
-            </div>
+            <x-skill-level-select :selected="old('level', $skill->level?->value)" />
 
-            <!-- Icon -->
-            <div>
-                 <label class="block text-sm font-medium text-[#0f172a] font-bold mb-2">Icon (Optional)</label>
-                 @if($skill->icon)
-                    <div class="mb-3 flex items-center">
-                        <img src="{{ asset('storage/' . $skill->icon) }}" class="w-10 h-10 object-contain mr-3">
-                        <span class="text-xs text-gray-600 font-bold">Current Icon</span>
-                    </div>
-                 @endif
-                <input type="file" name="icon" class="block w-full text-sm text-[#0f172a] font-bold file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-500/10 file:text-indigo-400 hover:file:bg-indigo-500/20 transition-all cursor-pointer">
-            </div>
+            <x-image-upload name="icon" label="Skill icon (optional)" :max-mb="2" :current="$skill->icon" />
 
             <!-- Submit -->
             <div class="pt-4 flex justify-end">
@@ -76,11 +57,4 @@
     </div>
 </div>
 
-<script>
-    const slider = document.getElementById('proficiency');
-    const display = document.getElementById('proficiency-value');
-    slider.addEventListener('input', function() {
-        display.textContent = this.value + '%';
-    });
-</script>
 @endsection

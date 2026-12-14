@@ -20,7 +20,7 @@ class CertificateApiTest extends TestCase
         Certificate::create([
             'title' => 'Cisco Certified Network Associate (CCNA)',
             'issuer' => 'Cisco Systems',
-            'issue_date' => '2022-10-01',
+            'issue_date' => 2022,
             'credential_id' => 'CSCO123abc',
             'credential_url' => 'https://www.credly.com/badges/ccna',
             'image' => null,
@@ -44,6 +44,7 @@ class CertificateApiTest extends TestCase
             ->assertJsonPath('0.issue_date', '2024-05-12')
             ->assertJsonPath('0.image', asset('storage/certificates/aws.webp'))
             ->assertJsonPath('1.title', 'Cisco Certified Network Associate (CCNA)')
+            ->assertJsonPath('1.issue_date', '2022')
             ->assertJsonPath('1.image', null);
     }
 

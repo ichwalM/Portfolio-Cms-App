@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\PostResource;
+use App\Models\Post;
 use Illuminate\Http\Request;
 
 class PortfolioApiController extends Controller
@@ -69,42 +71,24 @@ class PortfolioApiController extends Controller
 
     public function getPosts()
     {
-        $posts = \App\Models\Blog::whereNotNull('published_at')
+        $posts = Post::publiclyVisible()
+            ->with('media')
+            ->when(request('format'), fn ($query, $format) => $query->where('format', $format))
+            ->when(request('tag'), fn ($query, $tag) => $query->whereJsonContains('tags', $tag))
             ->latest('published_at')
             ->paginate(10);
-            
-        $posts->getCollection()->transform(function ($post) {
-            if($post->thumbnail) {
-                $post->thumbnail = asset('storage/' . $post->thumbnail);
-            }
-            if($post->additional_photos && is_array($post->additional_photos)) {
-                $post->additional_photos = array_map(function($photo) {
-                    return asset('storage/' . $photo);
-                }, $post->additional_photos);
-            }
-            return $post;
-        });
 
-        return response()->json($posts);
+        return PostResource::collection($posts);
     }
 
     public function getPost($slug)
     {
-        $post = \App\Models\Blog::where('slug', $slug)
-            ->whereNotNull('published_at')
+        $post = Post::publiclyVisible()
+            ->with('media')
+            ->where('slug', $slug)
             ->firstOrFail();
-            
-        if($post->thumbnail) {
-            $post->thumbnail = asset('storage/' . $post->thumbnail);
-        }
-        
-        if($post->additional_photos && is_array($post->additional_photos)) {
-            $post->additional_photos = array_map(function($photo) {
-                return asset('storage/' . $photo);
-            }, $post->additional_photos);
-        }
-            
-        return response()->json($post);
+
+        return new PostResource($post);
     }
 
     public function getAbout()
@@ -132,7 +116,7 @@ class PortfolioApiController extends Controller
                     'id' => $certificate->id,
                     'title' => $certificate->title,
                     'issuer' => $certificate->issuer,
-                    'issue_date' => optional($certificate->issue_date)->format('Y-m-d'),
+                    'issue_date' => $certificate->issue_date === null ? null : (string) $certificate->issue_date,
                     'credential_id' => $certificate->credential_id,
                     'credential_url' => $certificate->credential_url,
                     'image' => $certificate->image ? asset('storage/' . $certificate->image) : null,

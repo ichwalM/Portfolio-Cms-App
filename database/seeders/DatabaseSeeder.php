@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             SkillSeeder::class,
             ExperienceSeeder::class,
-            BlogSeeder::class,
+            PostSeeder::class,
         ]);
     }
 }

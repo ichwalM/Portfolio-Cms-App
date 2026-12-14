@@ -27,7 +27,11 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body x-data="{ sidebarOpen: false }" class="antialiased selection:bg-[#2563eb] selection:text-white" @keydown.escape.window="sidebarOpen = false">
+<body x-data="{ sidebarOpen: false, submitting: false }" class="antialiased selection:bg-[#2563eb] selection:text-white" @keydown.escape.window="sidebarOpen = false" @submit.capture="submitting = true">
+
+    <div x-cloak x-show="submitting" x-transition.opacity class="fixed inset-x-0 top-0 z-[200] h-1 overflow-hidden bg-blue-100" role="status" aria-live="polite" aria-label="Saving changes">
+        <div class="h-full w-1/3 animate-pulse bg-[#2563eb]"></div>
+    </div>
 
     <div class="min-h-screen flex overflow-hidden">
         <div x-show="sidebarOpen" x-transition.opacity class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden" @click="sidebarOpen = false"></div>
@@ -93,11 +97,11 @@
                         Experience
                     </a>
 
-                    <a href="{{ route('dashboard.blogs.index') }}" class="flex items-center px-4 py-3 text-sm font-bold uppercase transition-all duration-200 border-2 {{ request()->routeIs('dashboard.blogs.*') ? 'bg-[#2563eb] text-white border-[#0f172a] shadow-[4px_4px_0px_#0f172a]' : 'bg-white text-[#0f172a] border-transparent hover:border-[#0f172a] hover:shadow-[4px_4px_0px_#0f172a] hover:-translate-y-0.5 hover:-translate-x-0.5' }}">
+                    <a href="{{ route('dashboard.posts.index') }}" class="flex items-center px-4 py-3 text-sm font-bold uppercase transition-all duration-200 border-2 {{ request()->routeIs('dashboard.posts.*') ? 'bg-[#2563eb] text-white border-[#0f172a] shadow-[4px_4px_0px_#0f172a]' : 'bg-white text-[#0f172a] border-transparent hover:border-[#0f172a] hover:shadow-[4px_4px_0px_#0f172a] hover:-translate-y-0.5 hover:-translate-x-0.5' }}">
                         <svg class="w-5 h-5 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                         </svg>
-                        Blog
+                        Posts
                     </a>
 
                     <a href="{{ route('dashboard.certificates.index') }}" class="flex items-center px-4 py-3 text-sm font-bold uppercase transition-all duration-200 border-2 {{ request()->routeIs('dashboard.certificates.*') ? 'bg-[#2563eb] text-white border-[#0f172a] shadow-[4px_4px_0px_#0f172a]' : 'bg-white text-[#0f172a] border-transparent hover:border-[#0f172a] hover:shadow-[4px_4px_0px_#0f172a] hover:-translate-y-0.5 hover:-translate-x-0.5' }}">

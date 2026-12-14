@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Blog;
+use App\Models\Post;
 
 class BlogSeeder extends Seeder
 {
@@ -34,7 +34,11 @@ class BlogSeeder extends Seeder
         ];
 
         foreach ($posts as $post) {
-            Blog::updateOrCreate(['slug' => $post['slug']], $post);
+            Post::updateOrCreate(['slug' => $post['slug']], array_merge($post, [
+                'status' => 'published',
+                'format' => 'article',
+                'excerpt' => \Illuminate\Support\Str::limit(strip_tags($post['content']), 180),
+            ]));
         }
     }
 }

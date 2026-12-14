@@ -16,7 +16,7 @@
                 </svg>
                 New Project
             </a>
-            <a href="{{ route('dashboard.blogs.create') }}" class="dash-btn bg-white text-[#0f172a] border-[#0f172a] hover:bg-gray-50">
+            <a href="{{ route('dashboard.posts.create') }}" class="dash-btn bg-white text-[#0f172a] border-[#0f172a] hover:bg-gray-50">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
@@ -49,7 +49,7 @@
                 <p class="text-xs font-bold uppercase tracking-widest text-[#0f172a]">Posts</p>
                 <span class="dash-pill bg-gray-100 border-[#0f172a] text-[#0f172a]">Total</span>
             </div>
-            <p class="mt-3 text-4xl font-bold text-[#2563eb]">{{ $stats['blogs'] }}</p>
+            <p class="mt-3 text-4xl font-bold text-[#2563eb]">{{ $stats['posts'] }}</p>
         </div>
         <div class="dash-panel p-5 bg-white border-[#0f172a] shadow-[4px_4px_0px_#0f172a]">
             <div class="flex items-center justify-between border-b-2 border-[#0f172a] pb-2 mb-3">
@@ -186,12 +186,12 @@
                     <h3 class="text-base font-bold text-[#0f172a] uppercase">Recent Posts</h3>
                     <p class="mt-1 text-xs font-bold text-gray-500 uppercase">Drafts and published</p>
                 </div>
-                <a href="{{ route('dashboard.blogs.index') }}" class="text-sm font-bold text-[#2563eb] uppercase hover:underline">View all</a>
+                <a href="{{ route('dashboard.posts.index') }}" class="text-sm font-bold text-[#2563eb] uppercase hover:underline">View all</a>
             </div>
             <div class="dash-panel-body bg-white">
                 <div class="space-y-3">
-                    @forelse($latestBlogs as $blog)
-                        <a href="{{ route('dashboard.blogs.edit', $blog) }}" class="group block border-2 border-[#0f172a] bg-white px-4 py-3 hover:border-[#2563eb] hover:translate-x-1 transition-all shadow-[2px_2px_0px_#0f172a]">
+                    @forelse($latestPosts as $blog)
+                        <a href="{{ route('dashboard.posts.edit', $blog) }}" class="group block border-2 border-[#0f172a] bg-white px-4 py-3 hover:border-[#2563eb] hover:translate-x-1 transition-all shadow-[2px_2px_0px_#0f172a]">
                             <div class="flex items-center justify-between">
                                 <div class="min-w-0">
                                     <p class="truncate text-sm font-bold text-[#0f172a] group-hover:text-[#2563eb] uppercase">{{ $blog->title }}</p>

@@ -2,6 +2,19 @@
 
 Welcome to the backend repository for a **Portfolio CMS**. This CMS allows full management of portfolio content including projects, skills, experience, and blog posts. It exposes a JSON API for consumption by a frontend application (e.g., Next.js).
 
+## Multimedia Posts
+
+The former Blog module is now the Posts publishing workspace. Posts use versioned Editor.js blocks and can combine articles, images, galleries, browser-ready video, YouTube/Vimeo embeds, quotes, lists, links, and code.
+
+```env
+POST_MEDIA_DISK=public
+POST_VIDEO_MAX_MB=100
+```
+
+Production must set PHP `upload_max_filesize` and `post_max_size`, plus the reverse-proxy body limit, above the configured video limit. Video is served as uploaded and is not transcoded, so use MP4 (H.264/AAC) or WebM. Run the Laravel scheduler so `posts:prune-media` removes abandoned uploads older than 24 hours.
+
+Public frontend routes are `/posts` and `/posts/{slug}`; legacy `/blog` URLs permanently redirect. API routes remain `GET /api/v1/posts` and `GET /api/v1/posts/{slug}`.
+
 ## 🚀 Getting Started
 
 ### Prerequisites

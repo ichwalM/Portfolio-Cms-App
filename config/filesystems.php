@@ -2,6 +2,8 @@
 
 return [
 
+    'post_media_disk' => env('POST_MEDIA_DISK', 'public'),
+
     /*
     |--------------------------------------------------------------------------
     | Default Filesystem Disk

@@ -2,13 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-
-class Blog extends Model
+/** @deprecated Use Post. Kept temporarily for legacy integrations. */
+class Blog extends Post
 {
-    protected $guarded = [];
-
-    protected $casts = [
-        'additional_photos' => 'array',
-    ];
+    protected $table = 'posts';
 }

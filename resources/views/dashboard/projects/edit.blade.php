@@ -73,21 +73,7 @@
             <!-- Right Column: Media & Status -->
             <div class="space-y-6">
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">
-                    <h3 class="text-lg font-semibold text-[#0f172a] mb-4">Project Thumbnail</h3>
-                     @if($project->thumbnail)
-                        <div class="mb-4">
-                            <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="Current Thumbnail" class="w-full rounded-none border border-[#0f172a]">
-                            <p class="text-xs text-gray-600 font-bold mt-2">Current Image</p>
-                        </div>
-                    @endif
-                    <div class="w-full border-2 border-dashed border-[#0f172a] rounded-none p-8 text-center transition-colors hover:border-indigo-500/50 cursor-pointer relative bg-gray-50">
-                        <input type="file" name="thumbnail" id="thumbnail" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
-                        <svg class="mx-auto h-12 w-12 text-gray-600 font-bold" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
-                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        <p class="mt-1 text-sm text-[#0f172a] font-bold">Change image</p>
-                        <p class="mt-1 text-xs text-gray-600 font-bold">PNG, JPG, GIF up to 10MB</p>
-                    </div>
+                    <x-image-upload name="thumbnail" label="Project thumbnail" :current="$project->thumbnail" />
                 </div>
 
                 <div class="bg-white border-2 border-[#0f172a] shadow-[4px_4px_0px_#0f172a] p-6">

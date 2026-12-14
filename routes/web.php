@@ -25,11 +25,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('projects', App\Http\Controllers\Dashboard\ProjectController::class);
         Route::resource('skills', App\Http\Controllers\Dashboard\SkillController::class);
         Route::resource('experiences', App\Http\Controllers\Dashboard\ExperienceController::class);
-        Route::resource('blogs', App\Http\Controllers\Dashboard\BlogController::class);
+        Route::resource('posts', App\Http\Controllers\Dashboard\PostController::class);
+        Route::patch('/posts/{post}/autosave', [App\Http\Controllers\Dashboard\PostController::class, 'autosave'])->name('posts.autosave');
+        Route::post('/posts/media', [App\Http\Controllers\Dashboard\PostMediaController::class, 'store'])->name('posts.media.store');
+        Route::delete('/posts/media/{media}', [App\Http\Controllers\Dashboard\PostMediaController::class, 'destroy'])->name('posts.media.destroy');
         Route::resource('certificates', App\Http\Controllers\Dashboard\CertificateController::class);
         Route::resource('wall-apps', App\Http\Controllers\Dashboard\WallAppController::class);
         Route::resource('contacts', App\Http\Controllers\Dashboard\ContactMessageController::class)->only(['index', 'destroy']);
-        Route::delete('/blogs/{blog}/photo/{index}', [App\Http\Controllers\Dashboard\BlogController::class, 'deletePhoto'])->name('blogs.photo.delete');
+        Route::get('/blogs', fn () => redirect()->route('dashboard.posts.index', request()->query(), 301));
     });
 });
 
